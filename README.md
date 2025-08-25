@@ -1,139 +1,111 @@
-# WiFi Monitor ESP32 - PIXELBITS Edition
+<div align="center">
+
+<img width="1023" height="346" alt="Image" src="https://github.com/user-attachments/assets/4361bb77-5b93-4c72-9c91-a2584c867ab7" />
+
+<br>
 
 ![ESP32](https://img.shields.io/badge/ESP32-DevKit%20V1-blue)
 ![Arduino](https://img.shields.io/badge/Arduino-IDE-green)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 ![Version](https://img.shields.io/badge/Version-1.0-red)
 
-**La herramienta definitiva para monitoreo profesional de redes WiFi con ESP32**
+<br>
 
-*Una potente herramienta de análisis de redes WiFi desarrollada por PIXELBITS Studios que transforma tu ESP32 en un monitor profesional de redes inalámbricas.*
+**Transforma tu ESP32 en un monitor profesional de redes WiFi**
 
----
-
-## **¿Por qué WiFi Monitor ESP32?**
-
-En un mundo cada vez más conectado, **entender tu entorno WiFi es crucial**. Ya seas un profesional de ciberseguridad, administrador de redes, o simplemente un entusiasta de la tecnología, esta herramienta te proporciona **visibilidad completa** de todas las redes WiFi en tu área.
-
-### **Características Destacadas**
-
-**Detección Avanzada**
-Escaneo automático de canales 1-13, captura en tiempo real de beacons WiFi, detección de redes ocultas y análisis de fortaleza de señal (RSSI).
-
-**Filtrado Inteligente**
-Filtros personalizables por ESSID, BSSID, seguridad y canal. Incluye modo seguimiento para redes específicas, clasificación automática por intensidad de señal y limpieza automática de redes antiguas.
-
-**Reportes Detallados**
-Información completa de cada red detectada con contadores de paquetes capturados, timestamps de última detección y clasificación de calidad de señal (Excelente/Buena/Débil).
-
-**Configuración Flexible**
-Intervalos de reporte configurables (100ms - 60s), activación/desactivación de campos específicos, reset completo del sistema e interfaz de menú interactiva.
+</div>
 
 ---
 
-## **Especificaciones Técnicas**
+## 📊 Estadísticas del Proyecto
 
-### **Hardware Requerido**
+<div align="center">
 
-**ESP32 DevKit V1** (Recomendado), Cable Micro-USB, Computadora con Arduino IDE
+![GitHub last commit](https://img.shields.io/github/last-commit/Pacheco55/WiFi-Monitor-ESP32?color=orange)
+![GitHub issues](https://img.shields.io/github/issues/Pacheco55/WiFi-Monitor-ESP32?color=yellow)
+![GitHub stars](https://img.shields.io/github/stars/Pacheco55/WiFi-Monitor-ESP32?style=social)
 
-### **Software y Dependencias**
+<br>
 
-#### **Arduino IDE Setup**
+<img width="245" height="192" alt="Image" src="https://github.com/user-attachments/assets/25fc9e98-ae10-4e9d-984f-46ac1805f882" />
 
-**Paso 1: Descargar Arduino IDE** (Versión 2.0 o superior)
-[Descarga oficial](https://www.arduino.cc/en/software)
+</div>
 
-**Paso 2: Instalar soporte para ESP32**
-```
-File → Preferences → Additional Board Manager URLs:
-https://dl.espressif.com/dl/package_esp32_index.json
-```
+---
 
-**Paso 3: Instalar Board Package**
-```
-Tools → Board → Boards Manager → Buscar "ESP32" → Install
-```
+## 📋 Tabla de Contenidos
 
-#### **Bibliotecas Necesarias**
+- [Características](#-características)
+- [Instalación](#-instalación)
+- [Uso](#-uso)
+- [Tecnologías](#-tecnologías)
+- [Contribución](#-contribución)
+- [Contacto](#-contacto)
+- [Licencia](#-licencia)
 
-Las siguientes bibliotecas vienen incluidas con el ESP32 core: `esp_wifi.h` para control de WiFi de bajo nivel y `WiFi.h` como biblioteca WiFi estándar.
+---
 
-#### **Drivers ESP32 DevKit V1**
+## ✨ Características
 
-**Para Windows:**
-[CP210x USB Driver](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers) y [CH340 Driver](https://sparks.gogo.co.nz/ch340.html) como alternativo.
+- 🔍 **Escaneo avanzado**: Canales 1-13, redes ocultas, análisis de señal RSSI
+- 🎯 **Filtrado inteligente**: Por ESSID, BSSID, seguridad y canal
+- 📊 **Reportes detallados**: Información completa con clasificación de calidad
+- ⚙️ **Configuración flexible**: Intervalos personalizables y menú interactivo
+- 📱 **Interfaz serial**: Control total desde el monitor serie
 
-**Para macOS:**
-[CP210x macOS Driver](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers)
+---
 
-**Para Linux:**
-Los drivers suelen estar incluidos. Si necesitas instalar:
+## 📦 Instalación
+
+### Requisitos Previos
+
+**Hardware**: ESP32 DevKit V1 + Cable Micro-USB  
+**Software**: Arduino IDE 2.0+ + Drivers CP210x/CH340
+
+### Configuración Rápida
+
 ```bash
-sudo apt-get install dkms
-```
+# Configurar URLs adicionales en Arduino IDE
+https://dl.espressif.com/dl/package_esp32_index.json
 
----
+# Instalar board ESP32
+Tools → Board → Boards Manager → "ESP32" → Install
 
-## **Instalación Rápida**
-
-### **Paso 1: Preparar el entorno**
-
-Instala Arduino IDE y drivers, configura el soporte para ESP32 y conecta tu ESP32 DevKit V1.
-
-### **Paso 2: Configurar la placa**
-
-```
+# Seleccionar placa
 Tools → Board → ESP32 Arduino → ESP32 Dev Module
-Tools → Port → [Selecciona tu puerto COM/USB]
+Tools → Port → [Tu puerto COM/USB]
 Tools → Upload Speed → 115200
 ```
 
-### **Paso 3: Cargar el código**
+### Carga del Código
 
-Copia el código del archivo principal, verifica y sube al ESP32, abre el Monitor Serial (115200 baud).
-
-### **Paso 4: ¡Disfruta!**
-
-Presiona ENTER en el monitor serial para acceder al menú y comenzar el monitoreo.
+1. Copia el código principal
+2. Verifica y sube al ESP32
+3. Abre Monitor Serial (115200 baud)
+4. Presiona ENTER para acceder al menú
 
 ---
 
-## **Guía de Uso**
+## 🎮 Uso
 
-### **Interfaz de Menú**
+### Comandos Principales
 
 ```
 <<< MONITOR WiFi PIXELBITS >>>
 
-Filtros: 1.ESSID[X] 2.BSSID[X] 3.Seg[X] 4.Ch[X] 5.RSSI[X]
-Foco: e=ESSID b=BSSID s=Seg c=Canal x=Off
-Config: t=Tiempo(3000ms) l=Limpiar r=Reset h=Menu m=Monitor
+1-5: Activar/desactivar filtros
+e: Seguir ESSID específico
+b: Seguir BSSID específico  
+s: Filtrar por seguridad
+c: Monitorear canal específico
+x: Desactivar seguimiento
+t: Cambiar intervalo
+l: Limpiar lista
+r: Reset completo
+m: Modo monitor
 ```
 
-### **Comandos Principales**
-
-**1-5**: Activar/desactivar filtros de visualización
-
-**e**: Seguir ESSID específico
-
-**b**: Seguir BSSID específico
-
-**s**: Filtrar por tipo de seguridad (ENC/OPN)
-
-**c**: Monitorear canal específico
-
-**x**: Desactivar seguimiento
-
-**t**: Cambiar intervalo de reporte
-
-**l**: Limpiar lista de redes
-
-**r**: Reset completo
-
-**m**: Volver al modo monitor
-
-### **Ejemplo de Salida**
+### Ejemplo de Salida
 
 ```
 --- REPORTE WiFi 45s ---
@@ -141,116 +113,61 @@ Total:8 Pkt:1247 Filt:892
 
 >>> 1. ESSID:MiRed_5G MAC:AA:BB:CC:DD:EE:FF Sec:ENC Ch:11 RSSI:-45(Ex) x23
 2. ESSID:WiFi_Casa MAC:11:22:33:44:55:66 Sec:ENC Ch:6 RSSI:-67(Good) x15
-3. ESSID:[HIDDEN] MAC:99:88:77:66:55:44 Sec:ENC Ch:1 RSSI:-78(Weak) x8
 ```
 
 ---
 
-## **Resolución de Problemas**
+## 🛠️ Tecnologías
 
-### **Problemas Comunes**
+![Arduino](https://img.shields.io/badge/Arduino-IDE-00979D?style=for-the-badge&logo=arduino&logoColor=white)
+![ESP32](https://img.shields.io/badge/ESP32-DevKit-000000?style=for-the-badge&logo=espressif&logoColor=white)
+![C++](https://img.shields.io/badge/C++-Embedded-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)
 
-**ESP32 no detectado:**
-Verifica drivers instalados, prueba diferentes cables USB y presiona el botón BOOT al subir código.
-
-**Compilación falla:**
-Asegúrate de tener el ESP32 core actualizado y verifica la selección de placa correcta.
-
-**No detecta redes:**
-Verifica que el módulo WiFi funcione, prueba en diferentes ubicaciones y revisa la alimentación del ESP32.
 
 ---
 
-## **Casos de Uso**
+## 🤝 Contribución
 
-### **Profesionales IT**
+¡Las contribuciones son bienvenidas! Sigue estos pasos:
 
-Auditorías de seguridad WiFi, análisis de cobertura de red, detección de redes no autorizadas y troubleshooting de conectividad.
-
-### **Entusiastas de la Seguridad**
-
-Pentesting WiFi, investigación de redes, análisis de entorno inalámbrico y educación en seguridad.
-
-### **Administradores de Red**
-
-Monitoreo de infraestructura, análisis de interferencias, optimización de canales e inventario de dispositivos.
+1. Haz Fork del proyecto
+2. Crea una rama feature (`git checkout -b feature/AmazingFeature`)
+3. Commit cambios (`git commit -m 'Add AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
 
 ---
 
-## **Características Técnicas Avanzadas**
+## 🌐 Contacto
 
-**Modo Promiscuo**: Captura todos los frames WiFi sin asociarse
+<div align="center">
 
-**Auto Channel Hopping**: Escaneo automático de todos los canales
+**PIXELBITS Studios** - *Innovación en tecnología embebida*
 
-**Memory Management**: Gestión eficiente de memoria con límite de 20 redes
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/channel/UCkLUjIeYTECtigFdcQjWu5Q)
+[![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://x.com/pixelbitstud)
+[![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://www.twitch.tv/pixelbits_studio/about)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:info@pixelbits.studio)
 
-**Real-time Processing**: Procesamiento en tiempo real de paquetes
-
-**Signal Classification**: Clasificación automática de calidad de señal
-
----
-
-## **Consideraciones Legales**
-
-**IMPORTANTE**: Esta herramienta está diseñada para uso educativo y de investigación, auditorías autorizadas de seguridad y análisis de tu propia infraestructura de red.
-
-**Úsala responsablemente y respeta las leyes locales sobre monitoreo de redes.**
+</div>
 
 ---
 
-## **Soporte**
+## 📜 Licencia
 
-¿Necesitas ayuda? ¡Estamos aquí para ti!
+Este proyecto está bajo la Licencia MIT. Ver [LICENSE](LICENSE) para detalles.
 
-**Reportar Bugs**: Abre un issue en GitHub
-
-**Sugerencias**: Discussions en el repositorio
-
-**Contacto**: info@pixelbits.studio
-
----
-
-## **Créditos**
-
-### **Desarrollo Principal**
-
-**PIXELBITS Studios**
-*Innovación en tecnología embebida*
-*Especialistas en IoT y sistemas de monitoreo*
-
-### **Lead Developer**
-
-**Pacheco 55**
-*Arquitecto de software y especialista en ESP32*
-*Experto en protocolos de comunicación inalámbrica*
-
----
-
-## **Licencia**
-
-Este proyecto está licenciado bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para más detalles.
-
----
-
-## **¡Apóyanos!**
-
-Si este proyecto te ha sido útil:
-
-Dale una estrella al repositorio, compártelo con otros developers, déjanos tus comentarios y contribuye al proyecto.
+[![License](https://img.shields.io/badge/Licencia-MIT-green.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 ---
 
 <div align="center">
 
-### **Hecho con amor por PIXELBITS Studios**
+### **Hecho con 👽 por PIXELBITS Studios**
 
-*Transformando ideas en código, un ESP32 a la vez.*
+**WiFi Monitor ESP32 - Porque conocer tu entorno es el primer paso hacia la seguridad.**
 
-**[Instagram](https://www.instagram.com/pixelbits_studios/) | [YouTube](https://www.youtube.com/channel/UCkLUjIeYTECtigFdcQjWu5Q) | [Twitter](https://x.com/pixelbitstud) | [Twitch](https://www.twitch.tv/pixelbits_studio/about)**
+[![Repository Views](https://komarev.com/ghpvc/?username=pixelbits-opera-num&color=00ff41&style=flat-square&label=Visitas+de+otros+Mundos)](https://github.com/Pacheco55/WiFi-Monitor-ESP32)
 
----
-
-*WiFi Monitor ESP32 - Porque conocer tu entorno es el primer paso hacia la seguridad.*
 
 </div>
